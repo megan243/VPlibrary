@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verandah Resource Library</title>
+<meta name="description" content="Every hosted guide, playbook and owner resource the Verandah Properties team has published.">
+<style>
+  :root{
+    --ink:#1c1a17; --ink-2:#4a463f; --ink-3:#7d7669;
+    --bg:#faf8f5; --card:#fff; --line:#e7e1d8; --line-2:#f0ebe3;
+    --accent:#8a6d3b; --accent-ink:#6d5730;
+    --owner:#2f6b4f; --owner-bg:#e7f1ec;
+    --team:#33538a; --team-bg:#e8eef8;
+    --client:#8a4b6d; --client-bg:#f8ebf2;
+    --old:#8a7a6d; --old-bg:#f0ebe4;
+    --shadow:0 1px 2px rgba(28,26,23,.04),0 4px 12px rgba(28,26,23,.04);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#f2eee7; --ink-2:#c7c0b4; --ink-3:#948c80;
+      --bg:#16140f; --card:#201d16; --line:#37322a; --line-2:#2a251e;
+      --accent:#d3b077; --accent-ink:#e2c48d;
+      --owner:#8fd0ac; --owner-bg:#1b3127;
+      --team:#a3c1ea; --team-bg:#1a2738;
+      --client:#e2a6c5; --client-bg:#31202a;
+      --old:#a99c8c; --old-bg:#29241d;
+      --shadow:0 1px 2px rgba(0,0,0,.2),0 4px 12px rgba(0,0,0,.15);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:34px 20px 90px}
+
+  header{margin-bottom:22px}
+  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:clamp(26px,5vw,34px);line-height:1.12;letter-spacing:-.025em;margin:9px 0 9px}
+  .lede{color:var(--ink-2);font-size:15.5px;margin:0;max-width:38em}
+  .meta{color:var(--ink-3);font-size:12.5px;margin-top:14px}
+
+  .bar{
+    position:sticky;top:0;z-index:20;background:var(--bg);
+    padding:14px 0 12px;margin-bottom:6px;border-bottom:1px solid var(--line);
+  }
+  .searchrow{display:flex;gap:8px;align-items:center}
+  #q{
+    flex:1;min-width:0;padding:11px 14px;font-size:15px;border-radius:10px;
+    border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:var(--shadow);
+  }
+  #q:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  #clear{
+    border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:10px;
+    padding:11px 13px;font-size:14px;cursor:pointer;display:none;white-space:nowrap
+  }
+  .filters{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+  .filt{
+    border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:99px;
+    padding:7px 14px;font-size:13px;cursor:pointer;font-weight:500;white-space:nowrap
+  }
+  .filt:hover{border-color:var(--accent)}
+  .filt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  @media (prefers-color-scheme: dark){.filt[aria-pressed="true"]{color:#16140f}}
+  .resultcount{font-size:12.5px;color:var(--ink-3);margin-top:10px;min-height:1em}
+
+  h2.sec{
+    font-size:11.5px;text-transform:uppercase;letter-spacing:.13em;color:var(--accent);
+    font-weight:700;margin:32px 0 3px
+  }
+  .secnote{color:var(--ink-3);font-size:13.5px;margin:0 0 13px;max-width:40em}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:13px;
+    padding:15px 17px 14px;margin-bottom:10px;box-shadow:var(--shadow);
+    transition:border-color .13s,transform .13s
+  }
+  .card:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .cardtop{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .card h3{margin:0;font-size:16.5px;letter-spacing:-.012em;font-weight:650;line-height:1.3}
+  .card h3 a{color:var(--accent-ink);text-decoration:none}
+  .card h3 a:hover{text-decoration:underline}
+  .card h3 .cur{font-weight:400;font-style:italic;color:var(--ink-3);font-size:13.5px}
+  .date{margin-left:auto;font-size:12px;color:var(--ink-3);white-space:nowrap}
+  .desc{color:var(--ink-2);font-size:14.3px;margin:6px 0 9px}
+  .foot{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+  .tag{font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:3px 9px;border-radius:99px}
+  .t-owner{background:var(--owner-bg);color:var(--owner)}
+  .t-team{background:var(--team-bg);color:var(--team)}
+  .t-client{background:var(--client-bg);color:var(--client)}
+  .t-old{background:var(--old-bg);color:var(--old)}
+  .copy{
+    margin-left:auto;border:1px solid var(--line);background:transparent;color:var(--ink-3);
+    border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap
+  }
+  .copy:hover{border-color:var(--accent);color:var(--accent)}
+  .copy.done{color:var(--owner);border-color:var(--owner)}
+  .url{
+    display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:11px;color:var(--ink-3);word-break:break-all;margin-top:9px;
+    padding-top:9px;border-top:1px solid var(--line-2)
+  }
+
+  .empty{display:none;text-align:center;color:var(--ink-3);padding:44px 16px;font-size:15px}
+  details.extra{
+    background:var(--card);border:1px solid var(--line);border-radius:13px;
+    padding:15px 17px;margin-top:11px;box-shadow:var(--shadow)
+  }
+  details.extra summary{cursor:pointer;font-weight:600;font-size:14.5px}
+  details.extra ul{margin:12px 0 0;padding-left:19px;color:var(--ink-2);font-size:14px}
+  details.extra li{margin-bottom:6px}
+  details.extra p{color:var(--ink-2);font-size:14px;margin:11px 0 0}
+  footer{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;color:var(--ink-3);font-size:12.5px}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Verandah Properties</div>
+  <h1>Resource Library</h1>
+  <p class="lede">Every hosted guide, playbook and owner resource our team has published. Search it, filter it, copy any link straight into an email.</p>
+  <p class="meta">34 resources · 29 current · 5 retired · Last updated August 20, 2026 · All links verified working</p>
+</header>
+
+<div class="bar">
+  <div class="searchrow">
+    <input id="q" type="search" placeholder="Search — try &ldquo;lockbox&rdquo;, &ldquo;repairs&rdquo;, &ldquo;DISC&rdquo;…" aria-label="Search resources" autocomplete="off">
+    <button id="clear" type="button">Clear</button>
+  </div>
+  <div class="filters">
+    <button class="filt" data-f="all" aria-pressed="true">All</button>
+    <button class="filt" data-f="owner" aria-pressed="false">Send to owners</button>
+    <button class="filt" data-f="team" aria-pressed="false">Internal only</button>
+    <button class="filt" data-f="current" aria-pressed="false">Current only</button>
+    <button class="filt" data-f="old" aria-pressed="false">Retired</button>
+  </div>
+  <div class="resultcount" id="rc"></div>
+</div>
+
+<div id="list">
+
+<h2 class="sec">Owner &amp; Client Education</h2>
+<p class="secnote">Send these to owners and prospects. Written to be read by the client, not the team.</p>
+
+<div class="card" data-k="owner current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/New-Owner-Journey/">Your Owner Journey</a></h3><span class="date">Apr 9, 2026</span></div>
+  <p class="desc">Interactive walkthrough of the full owner experience, from first consult through lease renewal, including fees, screening and included protections. Built as the sales and education centerpiece.</p>
+  <div class="foot"><span class="tag t-owner">Owner</span><span class="tag t-client">Sales</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/New-Owner-Journey/</span>
+</div>
+
+<div class="card" data-k="owner current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/Show-Ready-Standards-Generic-Geographic-Location/">The Show Ready Standard</a></h3><span class="date">Jul 30, 2026</span></div>
+  <p class="desc">Why show-ready condition before listing drives faster lease-ups at full asking rent. Pamela links this in her first email to every new owner lead.</p>
+  <div class="foot"><span class="tag t-owner">Owner</span><span class="tag t-client">Sales</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/Show-Ready-Standards-Generic-Geographic-Location/</span>
+</div>
+
+<div class="card" data-k="owner current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/You-do-not-own-a-rental-you-own-a-business/">The Building Doesn't Know You Hired Us</a></h3><span class="date">Aug 7, 2026</span></div>
+  <p class="desc">"You don't own a rental, you operate a business." Shows how deferred maintenance multiplies cost and why management cannot erase physical-asset expenses. Being folded into QBR meeting topics.</p>
+  <div class="foot"><span class="tag t-owner">Owner</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/You-do-not-own-a-rental-you-own-a-business/</span>
+</div>
+
+<div class="card" data-k="owner current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/Why-we-don-t-set-a-dollar-limit-on-your-repairs/">Our Approach to Repairs</a></h3><span class="date">Jun 15, 2026</span></div>
+  <p class="desc">Why the new management agreements set no fixed dollar approval threshold — judgment plus guardrails instead. Include in new-client onboarding.</p>
+  <div class="foot"><span class="tag t-owner">Owner</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/Why-we-don-t-set-a-dollar-limit-on-your-repairs/</span>
+</div>
+
+<div class="card" data-k="owner current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/We-Don-t-Just-Open-Work-Orders/">Behind the Work Order</a></h3><span class="date">Mar 26, 2026</span></div>
+  <p class="desc">The six-step evaluation behind every maintenance request. Distributed to owners through AppFolio and Constant Contact.</p>
+  <div class="foot"><span class="tag t-owner">Owner</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/We-Don-t-Just-Open-Work-Orders/</span>
+</div>
+
+<div class="card" data-k="owner current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/Visiting-Your-Investment-Property/">Visiting Your Property</a></h3><span class="date">Jun 15, 2026</span></div>
+  <p class="desc">Owner-facing rules for arranging a property visit, with notice requirements that vary by occupancy. Pairs with the internal policy below.</p>
+  <div class="foot"><span class="tag t-owner">Owner</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/Visiting-Your-Investment-Property/</span>
+</div>
+
+<h2 class="sec">New Owner Onboarding Guides</h2>
+<p class="secnote">The how-to guides we send new owners. Both were replaced on August 11 — use the current versions in the ClickUp welcome template.</p>
+
+<div class="card" data-k="owner current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/New-Owner-Portal-/">Your AppFolio Owner Portal Guide <span class="cur">— current</span></a></h3><span class="date">Aug 11, 2026</span></div>
+  <p class="desc">Portal activation, dashboard navigation, reading statements, plus troubleshooting for common issues. This is the link that replaces the two April versions.</p>
+  <div class="foot"><span class="tag t-owner">Owner</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/New-Owner-Portal-/</span>
+</div>
+
+<div class="card" data-k="owner current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/Updated-Rently-Instructions/">Your Rently Lockbox Guide <span class="cur">— current</span></a></h3><span class="date">Aug 11, 2026</span></div>
+  <p class="desc">Registering a phone with Rently, placing the key in the smart lockbox, and prepping for showings.</p>
+  <div class="foot"><span class="tag t-owner">Owner</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/Updated-Rently-Instructions/</span>
+</div>
+
+<div class="card" data-k="owner old">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/Owner-Portal-Onboarding---New-Client-Onboarding/">AppFolio Owner Portal Guide — April version</a></h3><span class="date">Apr 29, 2026</span></div>
+  <p class="desc">The approved April version Linda used for new owners. Still live — replace any lingering references with the August 11 link.</p>
+  <div class="foot"><span class="tag t-owner">Owner</span><span class="tag t-old">Retired</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/Owner-Portal-Onboarding---New-Client-Onboarding/</span>
+</div>
+
+<div class="card" data-k="owner old">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/Owner-Portal-Guide---New-Client-Onboarding/">AppFolio Owner Portal Guide — first draft</a></h3><span class="date">Apr 29, 2026</span></div>
+  <p class="desc">Original draft, replaced the same afternoon after the bank-information edit. Listed for completeness only.</p>
+  <div class="foot"><span class="tag t-owner">Owner</span><span class="tag t-old">Retired</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/Owner-Portal-Guide---New-Client-Onboarding/</span>
+</div>
+
+<div class="card" data-k="owner old">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/Rently-Lockbox-Access-for-New-Clients-or-Current-Owners/">Rently Lockbox Guide — April version</a></h3><span class="date">Apr 29, 2026</span></div>
+  <p class="desc">The original lockbox guide, superseded by the August 11 update.</p>
+  <div class="foot"><span class="tag t-owner">Owner</span><span class="tag t-old">Retired</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/Rently-Lockbox-Access-for-New-Clients-or-Current-Owners/</span>
+</div>
+
+<h2 class="sec">Team Process &amp; Playbooks</h2>
+<p class="secnote">Internal. The operational documents behind onboarding, liaison work and difficult owner conversations.</p>
+
+<div class="card" data-k="team current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/Onboarding-Checklist---New-Biz-to-Liaison/">Definitive Onboarding Checklist (Draft v3)</a></h3><span class="date">Jun 2, 2026</span></div>
+  <p class="desc">Nine-phase full-management onboarding playbook from PMA signed through the five-star review ask, with role assignments at every step. Source document for the ClickUp build-out.</p>
+  <div class="foot"><span class="tag t-team">Internal</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/Onboarding-Checklist---New-Biz-to-Liaison/</span>
+</div>
+
+<div class="card" data-k="team current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/Liaison-Process-/">The Liaison Process <span class="cur">— current</span></a></h3><span class="date">May 12, 2026</span></div>
+  <p class="desc">The live liaison playbook. Eight phases from PMA signed through lease, with the master link list at the bottom of the page.</p>
+  <div class="foot"><span class="tag t-team">Internal</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/Liaison-Process-/</span>
+</div>
+
+<div class="card" data-k="team current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/Realtor-and-Renter-Inquiries/">Inquiry Playbook — Realtor &amp; Renter Inquiries</a></h3><span class="date">Jul 31, 2026</span></div>
+  <p class="desc">Becky's routing rules, referral-fee and showing scripts, application steps and Rently cadence, with copy-paste text throughout.</p>
+  <div class="foot"><span class="tag t-team">Internal</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/Realtor-and-Renter-Inquiries/</span>
+</div>
+
+<div class="card" data-k="team current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/Rent-Ready-Handoff-Owner-Options/">Rent-Ready Handoff — Owner Options</a></h3><span class="date">Jun 24, 2026</span></div>
+  <p class="desc">How rent-ready work is handed back to owners: the guiding principle, a ready-to-paste owner email, vetted vendors, payment options and run-of-show.</p>
+  <div class="foot"><span class="tag t-team">Internal</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/Rent-Ready-Handoff-Owner-Options/</span>
+</div>
+
+<div class="card" data-k="team current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/Risk-Allocation-Doctrine/">Risk Allocation Doctrine</a></h3><span class="date">Aug 7, 2026</span></div>
+  <p class="desc">Owner pushback and risk-shift overlay — how to hold the line when owners dispute loss allocation. Pamela's build of Megan's risk module.</p>
+  <div class="foot"><span class="tag t-team">Internal</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/Risk-Allocation-Doctrine/</span>
+</div>
+
+<div class="card" data-k="team current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/Owner-Visit-Policy-and-Procedure/">Owner Visit Request — Policy &amp; Procedure</a></h3><span class="date">Jun 15, 2026</span></div>
+  <p class="desc">Internal handling of owner visit and vendor-work inspection requests: rationale, lead times, vacant versus occupied, and response scripts.</p>
+  <div class="foot"><span class="tag t-team">Internal</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/Owner-Visit-Policy-and-Procedure/</span>
+</div>
+
+<div class="card" data-k="team current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/New-Property-Final-Onboarding-Walk-Through/">On-Site Walkthrough</a></h3><span class="date">Apr 29, 2026</span></div>
+  <p class="desc">Mobile field tool for the new-property onboarding walkthrough — checklist, photo capture and emailed summary. Designed to be used on a phone at the property.</p>
+  <div class="foot"><span class="tag t-team">Internal</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/New-Property-Final-Onboarding-Walk-Through/</span>
+</div>
+
+<div class="card" data-k="team current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/DISC-and-How-to-Use-with-Verandah-Clients/">Reading DISC — A Verandah Team Guide</a></h3><span class="date">Jun 16, 2026</span></div>
+  <p class="desc">How to read client communication styles, nurture prospects and adapt the way the team serves each owner.</p>
+  <div class="foot"><span class="tag t-team">Internal</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/DISC-and-How-to-Use-with-Verandah-Clients/</span>
+</div>
+
+<div class="card" data-k="team old">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/Liaison-Process-May-11-2026/">The Liaison Process — May 11 revision</a></h3><span class="date">May 11, 2026</span></div>
+  <p class="desc">Revision reflecting Pamela's move into sales and Linda's updated role. Superseded a day later.</p>
+  <div class="foot"><span class="tag t-team">Internal</span><span class="tag t-old">Retired</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/Liaison-Process-May-11-2026/</span>
+</div>
+
+<div class="card" data-k="team old">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/Liaison-Process/">The Liaison Process — original, seven steps</a></h3><span class="date">Apr 29, 2026</span></div>
+  <p class="desc">First version, PMA signed through handoff to Client Experience.</p>
+  <div class="foot"><span class="tag t-team">Internal</span><span class="tag t-old">Retired</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/Liaison-Process/</span>
+</div>
+
+<h2 class="sec">Sales &amp; Call Scripts</h2>
+<p class="secnote">How inbound prospective-client calls get handled at the office line.</p>
+
+<div class="card" data-k="team current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/Johns-Potential-Client-Call-Script/">Inbound Call Script — John</a></h3><span class="date">Mar 31, 2026</span></div>
+  <p class="desc">Greet, qualify, gather information, route leads to Pamela for same-day follow-up. Built after an advanced marketing call came in through the website.</p>
+  <div class="foot"><span class="tag t-team">Internal</span><span class="tag t-client">Sales</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/Johns-Potential-Client-Call-Script/</span>
+</div>
+
+<div class="card" data-k="team current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/Abril-Potential-Client-Call-Guide-St-Cloud-Property/">Abril's Call Guide</a></h3><span class="date">Apr 1, 2026</span></div>
+  <p class="desc">Trust-building inbound call guide for prospective management clients, written for Abril's Spanish-speaking outreach.</p>
+  <div class="foot"><span class="tag t-team">Internal</span><span class="tag t-client">Sales</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/Abril-Potential-Client-Call-Guide-St-Cloud-Property/</span>
+</div>
+
+<h2 class="sec">Leadership, Roles &amp; Transitions</h2>
+<p class="secnote">Team letters, role proposals and the documents behind our staffing and system changes.</p>
+
+<div class="card" data-k="team current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/letter-to-team/">A Letter to the Verandah Team</a></h3><span class="date">Aug 7, 2026</span></div>
+  <p class="desc">Pamela's letter on consistency, proactivity and selective client acceptance — the first of a planned recurring leadership letter. The original team-wide send used a broken file path, so this is the working link.</p>
+  <div class="foot"><span class="tag t-team">Internal</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/letter-to-team/</span>
+</div>
+
+<div class="card" data-k="team current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/Luz-Intro-to-Owners-and-New-Communication-Roll-Out/">Luz Transition Protocol</a></h3><span class="date">May 12, 2026</span></div>
+  <p class="desc">Phased plan for introducing Luz as Client Experience Manager — communication sequence, systems, video rollout and the owner survey.</p>
+  <div class="foot"><span class="tag t-team">Internal</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/Luz-Intro-to-Owners-and-New-Communication-Roll-Out/</span>
+</div>
+
+<div class="card" data-k="team current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/New-Client-Liaison-Proposal-Rebeca-Lima-/">New Client Liaison Proposal — Rebeca Lima</a></h3><span class="date">May 30, 2026</span></div>
+  <p class="desc">Role and compensation proposal for Becky as New Client Liaison and Sales Associate.</p>
+  <div class="foot"><span class="tag t-team">Internal</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/New-Client-Liaison-Proposal-Rebeca-Lima-/</span>
+</div>
+
+<div class="card" data-k="team current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/Click-Up-Transition/">ClickUp Transition — For Megan</a></h3><span class="date">Apr 1, 2026</span></div>
+  <p class="desc">The LeadSimple-to-ClickUp migration briefing: rationale, timeline and rollout roles.</p>
+  <div class="foot"><span class="tag t-team">Internal</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/Click-Up-Transition/</span>
+</div>
+
+<h2 class="sec">Property-Specific Owner Reports</h2>
+<p class="secnote">One-off analyses built for a named owner. Strong templates for the next sell-versus-rent conversation.</p>
+
+<div class="card" data-k="client current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/9115-Hunters-Mill-Sell-Vs-Rent-Analysis/">9115 Hunters Mill Dr — Sell vs Rent</a></h3><span class="date">May 5, 2026</span></div>
+  <p class="desc">Full market reality report: comparables, days on market, capital-gains and depreciation-recapture exposure, net proceeds. Recommends holding and renewing.</p>
+  <div class="foot"><span class="tag t-client">Client report</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/9115-Hunters-Mill-Sell-Vs-Rent-Analysis/</span>
+</div>
+
+<div class="card" data-k="client current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/5408-Caramella-Sell-Vs-Rent-Analysis/">5408 Caramella Dr — Sell vs Rent</a></h3><span class="date">May 5, 2026</span></div>
+  <p class="desc">Refresh-and-re-rent versus refresh-and-sell analysis, with tax exposure and a clear recommendation.</p>
+  <div class="foot"><span class="tag t-client">Client report</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/5408-Caramella-Sell-Vs-Rent-Analysis/</span>
+</div>
+
+<div class="card" data-k="client current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/Rental-Analysis-Cormack-June-2026/">The Honest Math for Sellers — Cormack</a></h3><span class="date">Jun 18, 2026</span></div>
+  <p class="desc">Carrying costs of an unsold home compared against leasing it out. The strongest of the three as a reusable template.</p>
+  <div class="foot"><span class="tag t-client">Client report</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/Rental-Analysis-Cormack-June-2026/</span>
+</div>
+
+<h2 class="sec">Tools &amp; Reusable Templates</h2>
+<p class="secnote">Built once, used again and again.</p>
+
+<div class="card" data-k="team current">
+  <div class="cardtop"><h3><a href="https://pamela-lgtm.github.io/Celbration-New-Management-Whoot-Whoot-Confetti-Too/">New Management Celebration Page</a></h3><span class="date">Apr 24, 2026</span></div>
+  <p class="desc">Reusable confetti announcement page driven entirely by web address parameters — owner, address, rent, beds, square footage, lead source, message and team. Used for every newly signed contract.</p>
+  <div class="foot"><span class="tag t-team">Internal</span><span class="tag t-client">Template</span><button class="copy">Copy link</button></div>
+  <span class="url">https://pamela-lgtm.github.io/Celbration-New-Management-Whoot-Whoot-Confetti-Too/</span>
+</div>
+
+<div class="card" data-k="owner current">
+  <div class="cardtop"><h3><a href="https://form.jotform.com/262033949713056">Landlord Rescue — Intake Form</a></h3><span class="date">Jul 23, 2026</span></div>
+  <p class="desc">Intake form for eviction coordination: owner and property details, lease, non-payment specifics, notice delivery and attorney-review authorization. Hosted on JotForm.</p>
+  <div class="foot"><span class="tag t-owner">Owner</span><span class="tag t-client">Intake</span><button class="copy">Copy link</button></div>
+  <span class="url">https://form.jotform.com/262033949713056</span>
+</div>
+
+<div class="card" data-k="owner current">
+  <div class="cardtop"><h3><a href="https://claude.ai/public/artifacts/31835440-7043-469b-bceb-50efefbd6e47">Management Agreement FAQ Guide</a></h3><span class="date">Mar 20, 2026</span></div>
+  <p class="desc">Plain-language FAQ breaking down the Management Agreement for owners, built for sales and onboarding conversations. Hosted on Claude.</p>
+  <div class="foot"><span class="tag t-owner">Owner</span><span class="tag t-client">Sales</span><button class="copy">Copy link</button></div>
+  <span class="url">https://claude.ai/public/artifacts/31835440-7043-469b-bceb-50efefbd6e47</span>
+</div>
+
+<div class="card" data-k="team current">
+  <div class="cardtop"><h3><a href="https://megan243.github.io/Verandah-Management-7point5-/">Owner Liaison — Email Template Library</a></h3><span class="date">May 6, 2026</span></div>
+  <p class="desc">Pre-vetted email templates for five owner touchpoints, onboarding through Client Experience handoff. Built by Megan.</p>
+  <div class="foot"><span class="tag t-team">Internal</span><span class="tag t-client">Template</span><button class="copy">Copy link</button></div>
+  <span class="url">https://megan243.github.io/Verandah-Management-7point5-/</span>
+</div>
+
+</div>
+
+<p class="empty" id="empty">Nothing matches that search.<br><span style="font-size:13.5px">Try a simpler word, or clear the filters.</span></p>
+
+<h2 class="sec">Housekeeping</h2>
+
+<details class="extra">
+  <summary>Duplicate links are still live</summary>
+  <p>Three copies of the AppFolio Owner Portal guide, two Rently lockbox guides and three versions of the Liaison Process are all currently reachable. Anyone holding an old link still gets a working page with outdated content. The retired ones are tagged above — worth pointing them at the current versions.</p>
+</details>
+
+<details class="extra">
+  <summary>LeadSimple is masking some links</summary>
+  <p>Several owner welcome emails — the portal guide, the lockbox guide, the celebration page, the Pescara rental analysis and the Management Agreement FAQ — route through app.leadsimple.com/emails/click/… which hides the real destination. Swapping them to the direct links above protects them if we ever move off LeadSimple.</p>
+</details>
+
+<details class="extra">
+  <summary>Resources that exist only as attachments or inline email</summary>
+  <p>Real resources with no link to hand out. If any belong in this library, they need to be published as web pages first.</p>
+  <ul>
+    <li>Property Visit Facilitation Protocol (Jul 23) — PDF, built to support Becky's first client visits</li>
+    <li>Owner Disbursement Banking Change Verification (Jul 28) — full SOP written inline in the email body</li>
+    <li>"We never join anyone else's meeting link" policy (Jul 28) — inline, requested as a ClickUp SOP</li>
+    <li>Fresh-Scent Standard SOP (Jun 15) — PDF only</li>
+    <li>Rental Property Ownership: The Responsibility Behind the Asset (Aug 7) — Word document</li>
+    <li>Six property onboarding briefs for Linda (May 20) — Sunkissed, Whistling Duck, Pescara, Brewton Circle, Inagua, Della Scala</li>
+    <li>New Client Communication &amp; Point-of-Contact Process (Aug 11) — inline directive</li>
+    <li>Liaison Job Description, Owner Survey Briefing, Lost Check Recovery Checklist — Word attachments</li>
+    <li>Twelve owner-education newsletters from 2025 — these live on Constant Contact and the Verandah blog, a separate library</li>
+  </ul>
+</details>
+
+<footer>
+  Compiled from a full scan of the Verandah inbox, October 2025 – August 2026. Every link verified working.
+  A daily scan checks for newly published resources; when one appears, this page gets updated.
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var q=document.getElementById('q'), clear=document.getElementById('clear'),
+      rc=document.getElementById('rc'), empty=document.getElementById('empty'),
+      list=document.getElementById('list'),
+      cards=[].slice.call(document.querySelectorAll('.card')),
+      btns=[].slice.call(document.querySelectorAll('.filt')),
+      filter='all';
+
+  function apply(){
+    var term=q.value.trim().toLowerCase(), shown=0;
+    cards.forEach(function(c){
+      var k=c.getAttribute('data-k')||'';
+      var okF = filter==='all' || k.indexOf(filter)>-1;
+      var okQ = !term || c.textContent.toLowerCase().indexOf(term)>-1;
+      var on = okF && okQ;
+      c.style.display = on ? '' : 'none';
+      if(on) shown++;
+    });
+    var kids=list.children;
+    for(var i=0;i<kids.length;i++){
+      var n=kids[i];
+      if(n.tagName==='H2'||n.className==='secnote'){
+        var any=false,j=i+1;
+        while(j<kids.length && kids[j].tagName!=='H2'){
+          if(kids[j].classList.contains('card') && kids[j].style.display!=='none'){any=true;break}
+          j++;
+        }
+        n.style.display = any ? '' : 'none';
+      }
+    }
+    empty.style.display = shown ? 'none' : 'block';
+    clear.style.display = (term||filter!=='all') ? 'block' : 'none';
+    rc.textContent = (term||filter!=='all')
+      ? shown + (shown===1?' resource':' resources') + ' matching'
+      : '';
+  }
+
+  q.addEventListener('input',apply);
+  clear.addEventListener('click',function(){
+    q.value=''; filter='all';
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-f')==='all'))});
+    apply(); q.focus();
+  });
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      filter=b.getAttribute('data-f');
+      btns.forEach(function(o){o.setAttribute('aria-pressed',String(o===b))});
+      apply();
+    });
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='/' && document.activeElement!==q){e.preventDefault();q.focus()}
+    if(e.key==='Escape' && document.activeElement===q){q.value='';apply()}
+  });
+  document.addEventListener('click',function(e){
+    var b=e.target.closest ? e.target.closest('.copy') : null;
+    if(!b) return;
+    var url=b.closest('.card').querySelector('.url').textContent.trim();
+    var done=function(){
+      b.textContent='Copied'; b.classList.add('done');
+      setTimeout(function(){b.textContent='Copy link';b.classList.remove('done')},1600);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done,function(){fallback(url,done)});
+    } else { fallback(url,done); }
+  });
+  function fallback(text,cb){
+    var t=document.createElement('textarea');
+    t.value=text; t.setAttribute('readonly','');
+    t.style.position='absolute'; t.style.left='-9999px';
+    document.body.appendChild(t); t.select();
+    try{document.execCommand('copy');cb()}catch(err){}
+    document.body.removeChild(t);
+  }
+  apply();
+})();
+</script>
+</body>
+</html>
